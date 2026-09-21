@@ -1,0 +1,25 @@
+import dotenv from "dotenv";
+import app from "./app.js";
+import { sequelize } from "./db.js";
+
+dotenv.config();
+
+const PORT = process.env.PORT || 5000;
+
+const startServer = async () => {
+  try {
+    await sequelize.authenticate();
+    console.log("database connecteddd");
+
+    await sequelize.sync();
+
+    app.listen(PORT, () => {
+      console.log(`Server is running on ${PORT}`);
+    });
+  } catch (error) {
+    console.error("error");
+    process.exit(1);
+  }
+};
+
+startServer();
