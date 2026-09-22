@@ -1,6 +1,6 @@
 import dotenv from "dotenv";
 import app from "./app.js";
-import { sequelize } from "./db.js";
+import { sequelize } from "./db/db.js";
 
 dotenv.config();
 
