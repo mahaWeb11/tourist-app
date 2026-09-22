@@ -1,6 +1,7 @@
 import dotenv from "dotenv";
 import app from "./app.js";
 import { sequelize } from "./db/db.js";
+import { seedDatabase } from "./db/seed.js";
 
 dotenv.config();
 
@@ -11,7 +12,7 @@ const startServer = async () => {
     await sequelize.authenticate();
     console.log("database connecteddd");
 
-    await sequelize.sync();
+    await seedDatabase();
 
     app.listen(PORT, () => {
       console.log(`Server is running on ${PORT}`);
