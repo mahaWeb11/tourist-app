@@ -1,0 +1,9 @@
+export enum PlaceType {
+  RESTAURANT = "RESTAURANT",
+  CAFE = "CAFE",
+  SHOP = "SHOP",
+  ATTRACTION = "ATTRACTION",
+  MUSEUM = "MUSEUM",
+  HISTORICAL = "HISTORICAL",
+  CRAFT = "CRAFT",
+}
