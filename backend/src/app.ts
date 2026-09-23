@@ -3,10 +3,16 @@ import cors from "cors";
 import { AppError } from "./utils/app-error";
 import { errorHandler } from "./middleware/error.middleware";
 import placeRouter from "../src/routes/place.route";
+import tourRouter from "../src/routes/tour.route";
 
 const app: Express = express();
 
-app.use(cors());
+app.use(
+  cors({
+    origin: "http://localhost:3000",
+    credentials: true,
+  }),
+);
 app.use(express.json());
 
 app.get("/", (req: Request, res: Response) => {
@@ -14,6 +20,7 @@ app.get("/", (req: Request, res: Response) => {
 });
 
 app.use("/places", placeRouter);
+app.use("/tours", tourRouter);
 
 app.use((req, res, next) => {
   next(new AppError(`Ruta ${req.originalUrl} ne postoji na serveruuu.`, 404));

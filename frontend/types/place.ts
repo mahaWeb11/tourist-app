@@ -18,7 +18,7 @@ export interface Place {
 }
 
 export interface PlaceFilters {
-  locationId?: number;
+  cityId?: number;
   maxPrice?: number;
   isIndoor?: boolean;
   isAccessible?: boolean;
