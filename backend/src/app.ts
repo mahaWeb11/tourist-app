@@ -4,6 +4,7 @@ import { AppError } from "./utils/app-error";
 import { errorHandler } from "./middleware/error.middleware";
 import placeRouter from "../src/routes/place.route";
 import tourRouter from "../src/routes/tour.route";
+import cityRouter from "../src/routes/city.route";
 
 const app: Express = express();
 
@@ -21,6 +22,7 @@ app.get("/", (req: Request, res: Response) => {
 
 app.use("/places", placeRouter);
 app.use("/tours", tourRouter);
+app.use("/cities", cityRouter);
 
 app.use((req, res, next) => {
   next(new AppError(`Ruta ${req.originalUrl} ne postoji na serveruuu.`, 404));

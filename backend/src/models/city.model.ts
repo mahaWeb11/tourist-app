@@ -18,6 +18,11 @@ export const City = sequelize.define(
       allowNull: false,
       defaultValue: "Bosnia and Herzegovina",
     },
+    imageUrl: {
+      type: DataTypes.STRING(255),
+      allowNull: true,
+      field: "image_url",
+    },
   },
   {
     tableName: "cities",
