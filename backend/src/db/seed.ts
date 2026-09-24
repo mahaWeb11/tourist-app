@@ -4,19 +4,24 @@ import { PlaceType } from "../enums/place-type.enum.js";
 
 export const seedDatabase = async () => {
   try {
-    await sequelize.sync({ alter: true });
+    await sequelize.sync({ force: true });
 
     const cityCount = await City.count();
     if (cityCount > 0) {
-      console.log("Baza vec ima podatkee");
+      console.log("Baza već ima podatke");
       return;
     }
 
-    console.log("Popunjava se baza za Sarajevo");
+    console.log(
+      "Popunjava se baza za gradove (Sarajevo, Mostar, Travnik, Tuzla)...",
+    );
 
+    // 1. SARAJEVO
     const sarajevo = await City.create({
       name: "Sarajevo",
       country: "Bosnia and Herzegovina",
+      imageUrl:
+        "https://images.unsplash.com/photo-1564429238817-393bd4286b2a?auto=format&fit=crop&w=900&q=80",
     });
 
     const bascarsija = await Location.create({
@@ -95,7 +100,111 @@ export const seedDatabase = async () => {
       },
     ]);
 
-    console.log("Baza uspjesno popunjena podacima");
+    // 2. MOSTAR
+    const mostar = await City.create({
+      name: "Mostar",
+      country: "Bosnia and Herzegovina",
+      imageUrl:
+        "https://images.unsplash.com/photo-1563862872-9c4c3e6e3f24?auto=format&fit=crop&w=900&q=80",
+    });
+
+    const stariGradMostar = await Location.create({
+      cityId: mostar.get("id") as number,
+      name: "Stari Grad Mostar",
+    });
+
+    await Place.create({
+      locationId: stariGradMostar.get("id") as number,
+      name: "Stari Most",
+      type: PlaceType.HISTORICAL,
+      description:
+        "Čuveni kameni most preko rijeke Neretve, UNESCO zaštićeni spomenik.",
+      imageUrl: "https://images.unsplash.com/photo-1563862872-9c4c3e6e3f24",
+      galleryImages: [],
+      latitude: 43.3372,
+      longitude: 17.815,
+      avgPrice: 0.0,
+      isIndoor: false,
+      isAccessible: true,
+      isLocalBusiness: false,
+      tags: ["most", "unesco", "neretva", "pogled"],
+      estimatedDurationMinutes: 40,
+      openingTime: "00:00",
+      closingTime: "23:59",
+      qrCodeToken: "QR_STARI_MOST_101",
+      pointsReward: 30,
+    });
+
+    // 3. TRAVNIK
+    const travnik = await City.create({
+      name: "Travnik",
+      country: "Bosnia and Herzegovina",
+      imageUrl:
+        "https://images.unsplash.com/photo-1585123388868-1be5f6c6f7a7?auto=format&fit=crop&w=900&q=80",
+    });
+
+    const stariGradTravnik = await Location.create({
+      cityId: travnik.get("id") as number,
+      name: "Stari Grad",
+    });
+
+    await Place.create({
+      locationId: stariGradTravnik.get("id") as number,
+      name: "Tvrđava Stari Grad",
+      type: PlaceType.HISTORICAL,
+      description:
+        "Srednjovjekovna tvrđava sa prelijepim pogledom na vezirski grad Travnik.",
+      imageUrl: "https://images.unsplash.com/photo-1585123388868-1be5f6c6f7a7",
+      galleryImages: [],
+      latitude: 44.2264,
+      longitude: 17.6658,
+      avgPrice: 5.0,
+      isIndoor: false,
+      isAccessible: false,
+      isLocalBusiness: false,
+      tags: ["tvrđava", "pogled", "istorija", "muzej"],
+      estimatedDurationMinutes: 60,
+      openingTime: "08:00",
+      closingTime: "20:00",
+      qrCodeToken: "QR_TRAVNIK_TVRDJAVA_202",
+      pointsReward: 20,
+    });
+
+    // 4. TUZLA
+    const tuzla = await City.create({
+      name: "Tuzla",
+      country: "Bosnia and Herzegovina",
+      imageUrl:
+        "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+    });
+
+    const centarTuzla = await Location.create({
+      cityId: tuzla.get("id") as number,
+      name: "Centar",
+    });
+
+    await Place.create({
+      locationId: centarTuzla.get("id") as number,
+      name: "Panonska Jezera",
+      type: PlaceType.NATURE,
+      description: "Jedinstvena slana jezera u samom centru grada.",
+      imageUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+      galleryImages: [],
+      latitude: 44.5386,
+      longitude: 18.6761,
+      avgPrice: 6.0,
+      isIndoor: false,
+      isAccessible: true,
+      isLocalBusiness: false,
+      tags: ["jezero", "ljeto", "kupanje", "priroda"],
+      estimatedDurationMinutes: 120,
+      openingTime: "07:00",
+      closingTime: "20:00",
+      qrCodeToken: "QR_PANONSKA_303",
+      pointsReward: 25,
+    });
+
+    console.log("Baza uspješno popunjena podacima za sve gradove!");
   } catch (error) {
     console.error("Greška pri popunjavanju baze:", error);
   }

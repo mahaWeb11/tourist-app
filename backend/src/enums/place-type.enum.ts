@@ -6,4 +6,5 @@ export enum PlaceType {
   MUSEUM = "MUSEUM",
   HISTORICAL = "HISTORICAL",
   CRAFT = "CRAFT",
+  NATURE = "NATURE",
 }
