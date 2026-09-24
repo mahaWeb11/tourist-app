@@ -63,9 +63,9 @@ export default function CitiesSection() {
           <a
             key={city.id}
             href={`/places?cityId=${city.id}`}
-            className="group relative min-w-[260px] snap-start overflow-hidden rounded-3xl sm:min-w-[300px]"
+            className="group relative min-w-65 snap-start overflow-hidden rounded-3xl sm:min-w-75"
           >
-            <div className="aspect-[4/5]">
+            <div className="aspect-4/5">
               <img
                 src={cityImages[city.name]}
                 alt={city.name}
@@ -73,7 +73,7 @@ export default function CitiesSection() {
               />
             </div>
 
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+            <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent" />
 
             <div className="absolute bottom-0 left-0 p-6 text-white">
               <h3 className="text-2xl font-bold">{city.name}</h3>

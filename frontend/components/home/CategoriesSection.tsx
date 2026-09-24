@@ -26,7 +26,7 @@ const categories = [
 export default function CategoriesSection() {
   return (
     <section className="mx-auto max-w-7xl px-5 pb-20 sm:px-8 sm:pb-28">
-      <div className="rounded-[2rem] bg-zinc-900 p-6 text-white sm:p-10">
+      <div className="rounded-4xl bg-zinc-900 p-6 text-white sm:p-10">
         <div className="mb-8">
           <p className="text-sm font-semibold uppercase tracking-wider text-white/50">
             Find your vibe

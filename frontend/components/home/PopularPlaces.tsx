@@ -43,7 +43,7 @@ export default function PopularPlaces() {
           {[1, 2, 3].map((item) => (
             <div
               key={item}
-              className="aspect-[4/3] animate-pulse rounded-3xl bg-zinc-200"
+              className="aspect-4/3 animate-pulse rounded-3xl bg-zinc-200"
             />
           ))}
         </div>
@@ -55,7 +55,7 @@ export default function PopularPlaces() {
               href={`/places/${place.id}`}
               className="group overflow-hidden rounded-3xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
             >
-              <div className="relative aspect-[4/3] overflow-hidden">
+              <div className="relative aspect-4/3 overflow-hidden">
                 <img
                   src={place.imageUrl}
                   alt={place.name}

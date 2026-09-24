@@ -2,7 +2,7 @@ import { ArrowRight, Search } from "lucide-react";
 
 export default function HeroSection() {
   return (
-    <section className="relative min-h-[720px] overflow-hidden sm:min-h-[760px]">
+    <section className="relative min-h-180 overflow-hidden sm:min-h-[760px]">
       <div
         className="absolute inset-0 bg-cover bg-center"
         style={{
@@ -13,7 +13,7 @@ export default function HeroSection() {
 
       <div className="absolute inset-0 bg-black/45" />
 
-      <div className="relative mx-auto flex min-h-[720px] max-w-7xl items-center px-5 pt-20 sm:min-h-[760px] sm:px-8">
+      <div className="relative mx-auto flex min-h-180 max-w-7xl items-center px-5 pt-20 sm:min-h-190 sm:px-8">
         <div className="max-w-3xl text-white">
           <p className="mb-4 text-sm font-semibold uppercase tracking-[0.25em] text-white/75">
             Explore Bosnia & Herzegovina
@@ -51,7 +51,7 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <div className="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[#faf9f6] to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-24 bg-linear-to-t from-[#faf9f6] to-transparent" />
     </section>
   );
 }
