@@ -27,9 +27,13 @@ export const fetchPlaces = async (filters?: PlaceFilters): Promise<Place[]> => {
 };
 
 export const fetchCities = async (): Promise<City[]> => {
-  return [
-    { id: 1, name: "Sarajevo" },
-    { id: 2, name: "Mostar" },
-    { id: 3, name: "Travnik" },
-  ];
+  const response = await fetch(`${API_BASE_URL}/cities`);
+
+  if (!response.ok) {
+    throw new Error("Greška pri dohvatanju gradovaa");
+  }
+
+  const result = await response.json();
+
+  return result.data;
 };
