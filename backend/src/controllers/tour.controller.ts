@@ -1,6 +1,10 @@
 import { Request, Response, NextFunction } from "express";
 import { generateTourService } from "../services/ai.service.js";
-import { AppError } from "../utils/app-error.js";
+import {
+  saveTourService,
+  getTourByIdService,
+  getAllToursService,
+} from "../services/tour.service.js";
 
 export const generateTour = async (
   req: Request,
@@ -9,13 +13,6 @@ export const generateTour = async (
 ) => {
   try {
     const { budget, availableHours, isIndoor, isAccessible, cityId } = req.body;
-
-    if (!budget || !availableHours) {
-      throw new AppError(
-        "Budžet (budget) i raspoloživo vrijeme (availableHours) su obavezni.",
-        400,
-      );
-    }
 
     const tour = await generateTourService({
       budget: Number(budget),
@@ -26,10 +23,46 @@ export const generateTour = async (
       cityId: cityId ? Number(cityId) : undefined,
     });
 
-    res.status(200).json({
-      status: "success",
-      data: tour,
-    });
+    res.status(200).json({ status: "success", data: tour });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const saveTour = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const savedTour = await saveTourService(req.body);
+    res.status(201).json({ status: "success", data: savedTour });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getTourById = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const tour = await getTourByIdService(Number(req.params.id));
+    res.status(200).json({ status: "success", data: tour });
+  } catch (error) {
+    next(error);
+  }
+};
+
+export const getAllTours = async (
+  req: Request,
+  res: Response,
+  next: NextFunction,
+) => {
+  try {
+    const tours = await getAllToursService();
+    res.status(200).json({ status: "success", data: tours });
   } catch (error) {
     next(error);
   }
