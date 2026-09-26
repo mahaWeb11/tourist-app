@@ -3,7 +3,7 @@ export interface GenerateTourInput {
   availableHours: number;
   isIndoor?: boolean;
   isAccessible?: boolean;
-  locationId?: number;
+  cityId?: number;
 }
 
 export interface TourItineraryItem {

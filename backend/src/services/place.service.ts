@@ -27,6 +27,7 @@ export const getAllPlacesService = async (filters?: PlaceFilters) => {
         model: Location,
         as: "location",
         where: filters?.cityId ? { cityId: filters.cityId } : undefined,
+        required: filters?.cityId ? true : false,
         include: [{ model: City, as: "city" }],
       },
     ],

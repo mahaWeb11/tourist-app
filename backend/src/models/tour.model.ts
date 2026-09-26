@@ -11,18 +11,26 @@ export const Tour = sequelize.define(
     },
     userId: {
       type: DataTypes.INTEGER,
-      allowNull: true,
+      allowNull: true, // Ostavljamo null za sada dok ne dodamo auth
+    },
+    cityId: {
+      type: DataTypes.INTEGER,
+      allowNull: false,
     },
     title: {
       type: DataTypes.STRING(150),
+      allowNull: false,
+    },
+    summary: {
+      type: DataTypes.TEXT,
       allowNull: false,
     },
     totalBudget: {
       type: DataTypes.DECIMAL(10, 2),
       allowNull: false,
     },
-    placesSequence: {
-      type: DataTypes.JSON,
+    totalDurationMinutes: {
+      type: DataTypes.INTEGER,
       allowNull: false,
     },
     isRainAdapted: {

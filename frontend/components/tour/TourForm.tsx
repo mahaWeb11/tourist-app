@@ -42,7 +42,7 @@ export default function TourForm({ onSubmit, loading }: TourFormProps) {
       availableHours,
       isIndoor,
       isAccessible,
-      locationId: cityId,
+      cityId, // ✅ ISPRAVLJENO: Sada šaljemo cityId backendu
     });
   };
 

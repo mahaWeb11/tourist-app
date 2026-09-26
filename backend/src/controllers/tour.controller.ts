@@ -8,8 +8,7 @@ export const generateTour = async (
   next: NextFunction,
 ) => {
   try {
-    const { budget, availableHours, isIndoor, isAccessible, locationId } =
-      req.body;
+    const { budget, availableHours, isIndoor, isAccessible, cityId } = req.body;
 
     if (!budget || !availableHours) {
       throw new AppError(
@@ -24,7 +23,7 @@ export const generateTour = async (
       isIndoor: isIndoor !== undefined ? Boolean(isIndoor) : undefined,
       isAccessible:
         isAccessible !== undefined ? Boolean(isAccessible) : undefined,
-      locationId: locationId ? Number(locationId) : undefined,
+      cityId: cityId ? Number(cityId) : undefined,
     });
 
     res.status(200).json({
