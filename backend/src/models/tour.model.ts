@@ -11,7 +11,7 @@ export const Tour = sequelize.define(
     },
     userId: {
       type: DataTypes.INTEGER,
-      allowNull: true, // Ostavljamo null za sada dok ne dodamo auth
+      allowNull: true,
     },
     cityId: {
       type: DataTypes.INTEGER,
