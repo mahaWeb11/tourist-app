@@ -183,26 +183,61 @@ export const seedDatabase = async () => {
       name: "Centar",
     });
 
-    await Place.create({
-      locationId: centarTuzla.get("id") as number,
-      name: "Panonska Jezera",
-      type: PlaceType.NATURE,
-      description: "Jedinstvena slana jezera u samom centru grada.",
-      imageUrl: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
-      galleryImages: [],
-      latitude: 44.5386,
-      longitude: 18.6761,
-      avgPrice: 6.0,
-      isIndoor: false,
-      isAccessible: true,
-      isLocalBusiness: false,
-      tags: ["jezero", "ljeto", "kupanje", "priroda"],
-      estimatedDurationMinutes: 120,
-      openingTime: "07:00",
-      closingTime: "20:00",
-      qrCodeToken: "QR_PANONSKA_303",
-      pointsReward: 25,
-    });
+    await Place.bulkCreate([
+      {
+        locationId: centarTuzla.get("id") as number,
+        name: "Panonska Jezera",
+        type: PlaceType.NATURE,
+        description: "Jedinstvena slana jezera u samom centru grada.",
+        imageUrl:
+          "https://images.unsplash.com/photo-1507525428034-b723cf961d3e",
+        latitude: 44.5386,
+        longitude: 18.6761,
+        avgPrice: 6.0,
+        isIndoor: false,
+        isAccessible: true,
+        isLocalBusiness: true,
+        estimatedDurationMinutes: 120,
+        openingTime: "07:00",
+        closingTime: "20:00",
+      },
+      {
+        locationId: centarTuzla.get("id") as number,
+        name: "Muzej Istočne Bosne",
+        type: PlaceType.MUSEUM,
+        description:
+          "Bogat istorijski i arheološki muzej sa izložbama o solno-rudarskoj istoriji.",
+        imageUrl:
+          "https://images.unsplash.com/photo-1565557623262-b51c2513a641",
+        latitude: 44.539,
+        longitude: 18.675,
+        avgPrice: 5.0,
+        isIndoor: true,
+        isAccessible: true,
+        isLocalBusiness: true,
+        estimatedDurationMinutes: 90,
+        openingTime: "08:00",
+        closingTime: "17:00",
+      },
+      {
+        locationId: centarTuzla.get("id") as number,
+        name: "Gradska Kafana & Restoran",
+        type: PlaceType.RESTAURANT,
+        description:
+          "Ugodan lokalni restoran u centru grada sa tradicionalnom i modernom kuhinjom.",
+        imageUrl:
+          "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4",
+        latitude: 44.538,
+        longitude: 18.677,
+        avgPrice: 18.0,
+        isIndoor: true,
+        isAccessible: true,
+        isLocalBusiness: true,
+        estimatedDurationMinutes: 60,
+        openingTime: "07:00",
+        closingTime: "23:00",
+      },
+    ]);
 
     console.log("Baza uspješno popunjena podacima za sve gradove!");
   } catch (error) {
