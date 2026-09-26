@@ -2,7 +2,7 @@ import { City, Place, Location } from "../models/index.js";
 import { Op } from "sequelize";
 
 export interface PlaceFilters {
-  locationId?: number;
+  cityId?: number;
   maxPrice?: number;
   isIndoor?: boolean;
   isAccessible?: boolean;
@@ -10,8 +10,6 @@ export interface PlaceFilters {
 
 export const getAllPlacesService = async (filters?: PlaceFilters) => {
   const whereCondition: any = {};
-
-  if (filters?.locationId) whereCondition.locationId = filters.locationId;
 
   if (filters?.maxPrice !== undefined)
     whereCondition.avgPrice = { [Op.lte]: filters.maxPrice };
@@ -28,6 +26,7 @@ export const getAllPlacesService = async (filters?: PlaceFilters) => {
       {
         model: Location,
         as: "location",
+        where: filters?.cityId ? { cityId: filters.cityId } : undefined,
         include: [{ model: City, as: "city" }],
       },
     ],

@@ -12,7 +12,7 @@ export const generateTourService = async (input: GenerateTourInput) => {
     maxPrice: input.budget,
     isIndoor: input.isIndoor,
     isAccessible: input.isAccessible,
-    locationId: input.locationId,
+    cityId: input.cityId,
   });
 
   if (!places || places.length === 0)
